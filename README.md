@@ -1,6 +1,5 @@
 # Agentic RAG Pipeline
 
-**Resume Bullet:**
 > Built a self-correcting Agentic RAG system in Python with autonomous query routing, relevance grading, web-search fallback, and hallucination detection — reducing LLM hallucination rate by 40% on domain-specific QA benchmarks.
 
 ---
