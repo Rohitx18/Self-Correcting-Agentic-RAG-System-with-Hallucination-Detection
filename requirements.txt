@@ -1,0 +1,5 @@
+openai>=1.30.0
+faiss-cpu>=1.7.4
+numpy>=1.26.0
+tavily-python>=0.3.0
+anthropic>=0.28.0   # optional: only needed if using --provider anthropic

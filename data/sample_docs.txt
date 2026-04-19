@@ -1,0 +1,47 @@
+Transformers and the Attention Mechanism
+
+The Transformer architecture, introduced in "Attention is All You Need" (Vaswani et al., 2017), replaced recurrent networks with a mechanism called self-attention. Self-attention allows each token in a sequence to directly attend to every other token, computing a weighted sum based on query-key dot products scaled by the square root of the embedding dimension. This enables parallelisation during training and captures long-range dependencies without vanishing gradients.
+
+Multi-head attention runs several attention functions in parallel, each with its own projection matrices, allowing the model to attend to different representational subspaces simultaneously. The outputs are concatenated and projected back to the model dimension. Positional encodings — either sinusoidal or learned — are added to token embeddings to provide sequence-order information, since attention itself is permutation-invariant.
+
+LSTM vs Transformer Architectures
+
+Long Short-Term Memory (LSTM) networks process sequences token-by-token, maintaining a hidden state that is updated at each step via gated mechanisms (input, forget, and output gates). This sequential computation makes training slow and limits parallelisation. LSTMs struggle with very long sequences because information must pass through many recurrent steps.
+
+Transformers process entire sequences in parallel using self-attention, making them much faster to train on modern hardware. They scale better with data and model size, which is why they power large language models. However, attention has quadratic complexity in sequence length, making Transformers memory-intensive for very long contexts. Recent research (FlashAttention, linear attention) addresses this.
+
+Overfitting and Regularisation in Deep Learning
+
+Overfitting occurs when a model memorises training data and performs poorly on unseen examples. Common regularisation techniques include: (1) Dropout — randomly zero out activations during training, reducing co-adaptation of neurons; (2) L1/L2 weight decay — penalise large weights to encourage simpler models; (3) Data augmentation — artificially expand the training set with transformed copies; (4) Early stopping — halt training when validation loss stops improving; (5) Batch normalisation — normalises layer inputs, acting as a mild regulariser.
+
+For large neural networks, dropout rates of 0.1–0.5 are typical, and weight decay values around 1e-4 are commonly used with Adam. Combining multiple regularisation strategies usually outperforms any single technique.
+
+Gradient Descent and Optimisation
+
+Stochastic Gradient Descent (SGD) computes gradients on small mini-batches and updates weights in the direction of steepest descent. Adam (Adaptive Moment Estimation) improves upon SGD by maintaining per-parameter learning rates using first and second moment estimates of gradients, making it more robust to sparse gradients and varying learning rates across layers.
+
+Learning rate scheduling — such as cosine annealing or warmup followed by linear decay — significantly improves convergence. Gradient clipping prevents exploding gradients in deep networks by capping gradient norms at a threshold, typically 1.0.
+
+Embeddings and Representation Learning
+
+Word embeddings map discrete tokens to dense real-valued vectors in a continuous space. Word2Vec learns embeddings by predicting surrounding words (skip-gram) or predicting the centre word from context (CBOW). GloVe uses global co-occurrence statistics. Both produce semantically meaningful representations where similar words cluster together.
+
+Contextual embeddings from Transformer models (BERT, GPT) differ from static embeddings: the same word gets different representations depending on its context. This makes them far more powerful for downstream NLP tasks. Fine-tuning pretrained embeddings on domain-specific data consistently outperforms training from scratch.
+
+Retrieval-Augmented Generation (RAG)
+
+RAG combines a retrieval system with a generative language model. A query is embedded and used to retrieve relevant documents from a vector store. The retrieved documents are appended to the prompt as context, and the language model generates an answer grounded in that context. This allows models to access up-to-date information without retraining.
+
+Dense retrieval with approximate nearest-neighbour search (FAISS, HNSW) outperforms sparse BM25 retrieval on semantic questions. Hybrid retrieval combining both often achieves the best results. Key challenges include chunk size selection, embedding model quality, and preventing the model from ignoring retrieved context.
+
+Cross-Entropy Loss and Softmax
+
+Cross-entropy loss measures the difference between a predicted probability distribution and the true label distribution. For classification, it is combined with a softmax output layer that converts raw logits into probabilities summing to one. Minimising cross-entropy encourages the model to assign high probability to the correct class.
+
+Label smoothing is a regularisation technique that replaces hard one-hot targets with soft targets (e.g., 0.9 for the correct class, 0.1/K distributed across all classes). This prevents the model from becoming overconfident and often improves generalisation.
+
+Convolutional Neural Networks
+
+CNNs use learned convolutional filters to extract spatial features from inputs such as images. Each filter slides across the input and computes element-wise dot products, producing feature maps. Pooling layers (max pooling, average pooling) reduce spatial resolution while retaining important features, controlling overfitting and adding translation invariance.
+
+Deep CNN architectures like ResNet introduced skip connections, allowing gradients to flow directly through shortcut paths and enabling training of very deep networks (100+ layers) without vanishing gradients. Vision Transformers (ViT) now compete with CNNs by treating image patches as tokens and applying self-attention, though CNNs remain data-efficient for smaller datasets.
